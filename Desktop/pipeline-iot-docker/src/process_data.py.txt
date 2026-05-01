@@ -1,0 +1,21 @@
+import pandas as pd
+from sqlalchemy import create_engine
+
+# Caminho do arquivo CSV
+csv_path = "data/IOT-temp.csv"
+
+# Leitura dos dados
+df = pd.read_csv(csv_path)
+
+# Conexão com PostgreSQL
+engine = create_engine("postgresql://postgres:123456@localhost:5432/iot_db")
+
+# Envio dos dados para o banco
+df.to_sql(
+    "temperature_readings",
+    engine,
+    if_exists="replace",
+    index=False
+)
+
+print("Dados inseridos com sucesso no PostgreSQL!")
